@@ -17,12 +17,13 @@
 | `images/drawings/` | 最初の画面とグッズの欄に飾る絵 |
 | `images/gif/` | GIF |
 | `images/game/` | ゲームの画面写真 |
+| `images/line/` | LINE スタンプの見本（LINE STORE の商品ページから。`nus1-*`＝ヌスのスタンプ、`nus2-*`＝ヌスのスタンプ2）。トップの「LINE スタンプ」の欄と `line.js`（ためし押し帳）で使う |
 | `games/takuarinus-island/` | 「タクアリヌスとモヒカンの島」の公開版（AI_Soft の `projects/0038-…/dist/site` の写し） |
 | `game-exit.js` ・ `functions/games/_middleware.js` | 2本のゲームの画面の上のまん中に出る「おわる」ボタン。ゲームのファイルは書き換えず、middleware が HTML に `<script src="/game-exit.js">` を差しこむ（手元では `tools/dev-server.mjs` が同じことをする）。押すと確かめてから `/#game-shima`・`/#game-jukusei` へ戻る。熟成デッキを新しい版に入れ替えてもボタンは付いたまま |
 
 ## 絵の選び方（2026-11-06）
 
-VRChat の写真 3,540 枚（`Pictures/VRChat` の月フォルダと zip 4つ）から、次のものを外して 2,427 枚を載せた（2026-11-17 に依頼者の頼みで 94 枚を下げ、同じ日に 11-07〜16 の新しい写真 77 枚から 62 枚を足して、いまは 2,395 枚。トップは 199 枚）。
+VRChat の写真 3,540 枚（`Pictures/VRChat` の月フォルダと zip 4つ）から、次のものを外して 2,427 枚を載せた（2026-11-17 に依頼者の頼みで 94 枚を下げ、同じ日に 11-07〜16 の新しい写真 77 枚から 62 枚を足した。2026-12-02 に 11-17〜12-01 の写真 55 枚から 44 枚を足して、いまは 2,439 枚。トップは 209 枚）。
 
 - 他の人（アバター・名札）が写っているもの 858 枚。**自分のアバターだけが写っているものも、見分けがつかないので外した**
 - 絵が写っていないもの（景色・食べ物・QR など）127 枚
@@ -38,6 +39,7 @@ VRChat の写真 3,540 枚（`Pictures/VRChat` の月フォルダと zip 4つ）
 
 1. `prep.py` をコンテナで走らせる（写真を軽くして、見比べ用の一覧画像と目録を作る）。
 2. `class/part-*.json` に、外す写真の番号を書く。戻したい写真は `class/manual.json` の `keep`、トップに足したい写真は `best` に書く。
+   - 2026-12-02 の分は `class/part-6.json`（外した 10 枚の理由つき）。prep.py は `/cur` を付けずに走らせ、`out/manifest.json` の `current` は前の manifest（`out/manifest-before-20261202.json`）から写した。写真の番号は前と同じまま、新しい写真が後ろに付く。
 3. `build.py` を走らせると、`images/all/`・`all.js`・`data.js` の `PICKS` が作り直される。
 
 ## GIF を足すとき

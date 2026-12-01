@@ -342,3 +342,66 @@ C.P = "#d0d4dc"; // 電話の灰色
   const w = canvas(22, 21); stamp(w, TAKU, 3, 1); stamp(w, ARM_LEFT, 0, 11, true); stamp(w, ARM_UP, 19, 6);
   gif("stamp-yaa.gif", [w], [0]);
 }
+
+// ======== LINE スタンプの欄（2026-12-02 追加） ========
+C.M = "#8a5a2b"; // ハンコの柄の茶色
+C.V = "#1f7a2e"; // 濃い緑（ふきだしのふち）
+FONT.P = ["####.", "#...#", "#...#", "####.", "#....", "#....", "#...."];
+FONT.L = ["#....", "#....", "#....", "#....", "#....", "#....", "#####"];
+
+// ---- 14. ハンコを押すタクアリヌス（押すと紙に緑のモヒカン印が残る） ----
+{
+  // 紙に残る印：小さなタクアリヌスの顔
+  const mark = ["..NNN..", ".NNNNN.", "N.....N", "N.N.N.N", "N.....N", ".NNNNN."];
+  const make = (down, inked, blink) => {
+    const cv = canvas(42, 29);
+    // 紙
+    for (let y = 21; y < 29; y++) for (let x = 18; x < 42; x++) {
+      const edge = y === 21 || y === 28 || x === 18 || x === 41;
+      set(cv, x, y, edge ? C.P : C.W);
+    }
+    if (inked) stamp(cv, mark, 21, 22);
+    // タクアリヌス
+    stamp(cv, blink ? TAKU_BLINK : TAKU, 0, 4);
+    // ハンコ（柄＋赤いゴム）
+    const hy = down ? 10 : 2;
+    for (let y = hy; y < hy + 6; y++) for (let x = 23; x < 27; x++) set(cv, x, y, (x === 23 || x === 26) ? C.O : C.M);
+    for (let x = 23; x < 27; x++) set(cv, x, hy, C.O);
+    for (let y = hy + 6; y < hy + 11; y++) for (let x = 20; x < 30; x++) {
+      const edge = y === hy + 6 || y === hy + 10 || x === 20 || x === 29;
+      set(cv, x, y, edge ? C.O : (y === hy + 9 ? C.N : C.R));
+    }
+    // 腕（体からハンコの柄へ）
+    const ay = down ? 13 : 9;
+    for (let x = 15; x < 23; x++) { set(cv, x, ay - 1, C.O); set(cv, x, ay, C.B); set(cv, x, ay + 1, C.O); }
+    // ドン！の線
+    if (down) {
+      stamp(cv, ["Y...", ".Y..", "..Y."], 15, 18);
+      stamp(cv, ["...Y", "..Y.", ".Y.."], 31, 17);
+      stamp(cv, ["YY"], 32, 21);
+    }
+    return cv;
+  };
+  gif("hanko.gif",
+    [make(false, false, false), make(true, false, false), make(false, true, false), make(false, true, true), make(false, true, false)],
+    [55, 30, 50, 12, 70]);
+}
+
+// ---- 15. 「STAMP」のふきだし（緑。文字が白と黄色で点滅） ----
+{
+  const make = (col) => {
+    const cv = canvas(38, 15);
+    for (let y = 0; y < 11; y++) for (let x = 0; x < 38; x++) {
+      const corner = (y === 0 || y === 10) && (x === 0 || x === 37);
+      if (corner) continue;
+      const edge = y === 0 || y === 10 || x === 0 || x === 37;
+      set(cv, x, y, edge ? "#1f7a2e" : C.N);
+    }
+    // ふきだしのしっぽ
+    stamp(cv, ["NN"], 6, 10);
+    stamp(cv, ["VNNV", "VNV.", "VV..", "V..."], 5, 11);
+    text(cv, "STAMP", 4, 2, col, "#1f7a2e");
+    return cv;
+  };
+  gif("stamp-fuki.gif", [make(C.W), make(C.Y)], [60, 30]);
+}
