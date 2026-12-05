@@ -522,32 +522,21 @@ code { font-size: 12px; background: var(--pale); padding: 0 3px; border: 1px sol
 .ss-go { margin: 6px 12px 0; text-align: center; }
 /* ようこその欄のお知らせ（掲示板の貼り紙風） */
 .oshirase { margin: 8px 0; padding: 5px 8px; background: #fff; border: 2px solid #c0181f; box-shadow: 3px 3px 0 rgba(192, 24, 31, .2); }
-.os-tag { display: inline-block; margin-right: 6px; padding: 0 6px; font: 400 13px/1.6 var(--font-dot); color: #fff; background: #c0181f; animation: yk-blink 1.2s steps(1) infinite; }
+.os-tag { display: inline-block; margin-right: 6px; padding: 0 6px; font: 400 13px/1.6 var(--font-dot); color: #fff; background: #c0181f; animation: os-blink 1.2s steps(1) infinite; }
+@keyframes os-blink { 50% { opacity: .25; } }
 .oshirase b { color: #c0181f; }
-/* 其の三の予告：封をした封筒（中身はまだ見せない） */
-.stamp-yokoku { margin: 14px 0 0; border: 2px dashed #c0181f; background: #fffbe0; padding: 0 0 10px; }
-.yk-label { margin: 0; padding: 4px 10px; font: 400 17px/1.5 var(--font-dot); color: #fff; background: repeating-linear-gradient(-45deg, #c0181f 0 10px, #ad1219 10px 20px); text-shadow: 1px 1px 0 #6d0b10; }
-.yk-label b { color: #fff36b; }
-.yk-blink { animation: yk-blink 1.2s steps(1) infinite; }
-@keyframes yk-blink { 50% { opacity: .25; } }
-.yk-body { display: flex; gap: 16px; align-items: center; padding: 12px 14px 0; }
-.yk-fuutou {
-  position: relative; flex: none; width: 270px; height: 170px;
-  background: linear-gradient(160deg, transparent 49.5%, #b88c4a 50%, transparent 51%) top / 100% 70px no-repeat,
-              linear-gradient(20deg, transparent 49.5%, #b88c4a 50%, transparent 51%) top / 100% 70px no-repeat, #d9b77e;
-  border: 2px solid #9c7438; box-shadow: 4px 4px 0 rgba(19, 35, 122, .25);
+/* 其の三は横いっぱいに。広い画面では8個を1列に並べる */
+.ss-3 { grid-column: 1 / -1; }
+.ss-3 h3 { background: repeating-linear-gradient(45deg, #3f7fd6 0 10px, #3673c6 10px 20px); text-shadow: 1px 1px 0 #1d4a8c; border-bottom-color: #1d4a8c; }
+.ss-3 h3 .ss-no { color: #1d4a8c; border-color: #1d4a8c; }
+.ss-3 h3 .new { vertical-align: middle; }
+.ss-3 ul { background: #e6f0ff; border-color: #8fb3e8; }
+@media (min-width: 721px) {
+  .ss-3 ul { grid-template-columns: repeat(8, 1fr); }
+  .ss-3 li { border-bottom: 0; }
+  .ss-3 li:nth-child(4n) { border-right: 2px dotted #a9b4c8; }
+  .ss-3 li:last-child { border-right: 0; }
 }
-.yk-fuutou::after { content: ""; position: absolute; inset: 62px 0 0; z-index: 2; background: #d9b77e; border-top: 2px dashed #9c7438; }
-.yk-fuu { position: absolute; z-index: 3; left: 50%; top: 44px; transform: translateX(-50%); width: 36px; height: 36px; font: 400 22px/36px var(--font-dot); text-align: center; color: #fff; background: #c0181f; border-radius: 50%; box-shadow: 1px 1px 0 #6d0b10; }
-.yk-in {
-  position: absolute; z-index: 3; left: 50%; bottom: 20px; transform: translateX(-50%) rotate(-6deg);
-  padding: 4px 10px; font: 400 22px/1.2 var(--font-dot); color: #c0181f; letter-spacing: 2px;
-  border: 3px double #c0181f; border-radius: 4px; background: rgba(255, 255, 255, .55);
-}
-.yk-text h3 { margin: 0 0 6px; font: 400 17px/1.4 var(--font-dot); color: #c0181f; }
-.yk-text h3 .ss-no { color: #c0181f; border-color: #c0181f; }
-.yk-text p { margin: 0 0 6px; }
-.yk-text .small { color: var(--ink-soft); }
 /* ためし押し帳（古いウィンドウ風） */
 .oshi { margin: 14px 0 8px; border: 2px outset #c9dcf4; background: #d4d0c8; padding: 3px; }
 .oshi-bar { display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 2px 4px 2px 8px; font: 400 14px/1.6 var(--font-dot); color: #fff; background: linear-gradient(90deg, var(--o), var(--b)); }
@@ -565,7 +554,6 @@ code { font-size: 12px; background: var(--pale); padding: 0 3px; border: 1px sol
 .stamp-credit { margin: 8px 0 0; }
 @media (max-width: 720px) {
   .stamp-sheets { grid-template-columns: 1fr; }
-  .yk-body { flex-direction: column; }
 }
 @media (max-width: 460px) {
   .stamp-intro { flex-direction: column; text-align: center; }
@@ -573,5 +561,5 @@ code { font-size: 12px; background: var(--pale); padding: 0 3px; border: 1px sol
 }
 @media (prefers-reduced-motion: reduce) {
   .stamp-sheet button:hover img, .stamp-sheet button:active img { transform: none; }
-  .yk-blink, .os-tag { animation: none; }
+  .os-tag { animation: none; }
 }
